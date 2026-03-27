@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1 -type f -name *.java)",
+      "Bash(find /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1 -type f \\\\\\(-name *.yml -o -name *.yaml -o -name *.properties -o -name *.xml \\\\\\))",
+      "Bash(mkdir -p /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1/aps-lh-api/src/main/java/com/zlt/aps/lh/api/domain/entity)",
+      "Bash(mkdir -p /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1/aps-lh-api/src/main/java/com/zlt/aps/lh/api/dto)",
+      "Bash(mkdir -p /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1/aps-lh-api/src/main/java/com/zlt/aps/lh/api/enums)",
+      "Bash(mkdir -p /Users/Jason/IdeaProjects/test/aps-lh-parent-cc1/aps-lh-api/src/main/java/com/zlt/aps/lh/api/vo)",
+      "Bash(mvn compile:*)",
+      "Bash(mvn dependency:purge-local-repository -DreResolve=false)",
+      "Bash(mvn clean:*)",
+      "Bash(cd aps-lh:*)"
+    ]
+  }
+}

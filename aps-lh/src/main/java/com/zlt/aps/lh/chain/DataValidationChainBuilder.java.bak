@@ -1,0 +1,135 @@
+package com.zlt.aps.lh.chain;
+
+import com.zlt.aps.lh.api.dto.ScheduleContext;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.PostConstruct;
+
+/**
+ * 数据校验链构建器
+ * 构建并管理校验链
+ *
+ * @author aps-lh
+ * @date 2026-03-27
+ */
+@Slf4j
+@Component
+public class DataValidationChainBuilder {
+
+    private com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine;
+    private AbstractDataValidator validationChain;
+
+    /**
+     * 设置排程引擎（用于调用校验方法）
+     */
+    public void setScheduleEngine(com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine) {
+        this.scheduleEngine = scheduleEngine;
+        buildChain();
+    }
+
+    /**
+     * 构建校验链
+     */
+    private void buildChain() {
+        // 创建校验器节点
+        MesStatusValidatorChainNode mesStatusNode = new MesStatusValidatorChainNode(scheduleEngine);
+        MonthPlanValidatorChainNode monthPlanNode = new MonthPlanValidatorChainNode(scheduleEngine);
+        MachineValidatorChainNode machineNode = new MachineValidatorChainNode(scheduleEngine);
+        MouldValidatorChainNode mouldNode = new MouldValidatorChainNode(scheduleEngine);
+
+        // 构建校验链: MES状态 -> 月计划 -> 机台 -> 模具
+        validationChain = mesStatusNode;
+        mesStatusNode.setNext(monthPlanNode);
+        monthPlanNode.setNext(machineNode);
+        machineNode.setNext(mouldNode);
+
+        log.info("数据校验链初始化完成: MES状态 -> 月计划 -> 机台 -> 模具");
+    }
+
+    /**
+     * 执行校验
+     *
+     * @return true-校验通过
+     */
+    public boolean validate(ScheduleContext context) {
+        log.info("开始执行数据校验链");
+        boolean result = validationChain.validate(context);
+        if (result) {
+            log.info("数据校验链执行完成，所有校验通过");
+        } else {
+            log.warn("数据校验链执行完成，存在校验失败");
+        }
+        return result;
+    }
+
+    // ==================== 内部类：校验链节点 ====================
+
+    /**
+     * MES状态校验器链节点
+     */
+    private static class MesStatusValidatorChainNode extends AbstractDataValidator {
+        private final com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine;
+
+        public MesStatusValidatorChainNode(com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine) {
+            super("MES状态校验器");
+            this.scheduleEngine = scheduleEngine;
+        }
+
+        @Override
+        protected boolean doValidate(ScheduleContext context) {
+            return scheduleEngine.validateMesStatus(context);
+        }
+    }
+
+    /**
+     * 月计划校验器链节点
+     */
+    private static class MonthPlanValidatorChainNode extends AbstractDataValidator {
+        private final com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine;
+
+        public MonthPlanValidatorChainNode(com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine) {
+            super("月计划校验器");
+            this.scheduleEngine = scheduleEngine;
+        }
+
+        @Override
+        protected boolean doValidate(ScheduleContext context) {
+            return scheduleEngine.validateMonthPlan(context);
+        }
+    }
+
+    /**
+     * 机台状态校验器链节点
+     */
+    private static class MachineValidatorChainNode extends AbstractDataValidator {
+        private final com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine;
+
+        public MachineValidatorChainNode(com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine) {
+            super("机台状态校验器");
+            this.scheduleEngine = scheduleEngine;
+        }
+
+        @Override
+        protected boolean doValidate(ScheduleContext context) {
+            return scheduleEngine.validateMachineStatus(context);
+        }
+    }
+
+    /**
+     * 模具状态校验器链节点
+     */
+    private static class MouldValidatorChainNode extends AbstractDataValidator {
+        private final com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine;
+
+        public MouldValidatorChainNode(com.zlt.aps.lh.engine.core.VulcanizationScheduleEngine scheduleEngine) {
+            super("模具状态校验器");
+            this.scheduleEngine = scheduleEngine;
+        }
+
+        @Override
+        protected boolean doValidate(ScheduleContext context) {
+            return scheduleEngine.validateMouldStatus(context);
+        }
+    }
+}

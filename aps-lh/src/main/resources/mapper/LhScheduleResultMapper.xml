@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zlt.aps.lh.mapper.LhScheduleResultMapper">
+
+    <resultMap id="LhScheduleResultResult" type="com.zlt.aps.lh.api.domain.entity.LhScheduleResult">
+        <id property="id" column="ID"/>
+        <result property="factoryCode" column="FACTORY_CODE"/>
+        <result property="batchNo" column="BATCH_NO"/>
+        <result property="orderNo" column="ORDER_NO"/>
+        <result property="lhMachineCode" column="LH_MACHINE_CODE"/>
+        <result property="leftRightMould" column="LEFT_RIGHT_MOULD"/>
+        <result property="lhMachineName" column="LH_MACHINE_NAME"/>
+        <result property="materialCode" column="MATERIAL_CODE"/>
+        <result property="specCode" column="SPEC_CODE"/>
+        <result property="embryoCode" column="EMBRYO_CODE"/>
+        <result property="structureName" column="STRUCTURE_NAME"/>
+        <result property="materialDesc" column="MATERIAL_DESC"/>
+        <result property="mainMaterialDesc" column="MAIN_MATERIAL_DESC"/>
+        <result property="embryoStock" column="EMBRYO_STOCK"/>
+        <result property="specDesc" column="SPEC_DESC"/>
+        <result property="lhTime" column="LH_TIME"/>
+        <result property="dailyPlanQty" column="DAILY_PLAN_QTY"/>
+        <result property="scheduleDate" column="SCHEDULE_DATE"/>
+        <result property="specEndTime" column="SPEC_END_TIME"/>
+        <result property="productionStatus" column="PRODUCTION_STATUS"/>
+        <result property="class1PlanQty" column="CLASS1_PLAN_QTY"/>
+        <result property="class1StartTime" column="CLASS1_START_TIME"/>
+        <result property="class1EndTime" column="CLASS1_END_TIME"/>
+        <result property="class1Analysis" column="CLASS1_ANALYSIS"/>
+        <result property="class1FinishQty" column="CLASS1_FINISH_QTY"/>
+        <result property="class2PlanQty" column="CLASS2_PLAN_QTY"/>
+        <result property="class2StartTime" column="CLASS2_START_TIME"/>
+        <result property="class2EndTime" column="CLASS2_END_TIME"/>
+        <result property="class2Analysis" column="CLASS2_ANALYSIS"/>
+        <result property="class2FinishQty" column="CLASS2_FINISH_QTY"/>
+        <result property="class3PlanQty" column="CLASS3_PLAN_QTY"/>
+        <result property="class3StartTime" column="CLASS3_START_TIME"/>
+        <result property="class3EndTime" column="CLASS3_END_TIME"/>
+        <result property="class3Analysis" column="CLASS3_ANALYSIS"/>
+        <result property="class3FinishQty" column="CLASS3_FINISH_QTY"/>
+        <result property="class4PlanQty" column="CLASS4_PLAN_QTY"/>
+        <result property="class4StartTime" column="CLASS4_START_TIME"/>
+        <result property="class4EndTime" column="CLASS4_END_TIME"/>
+        <result property="class4Analysis" column="CLASS4_ANALYSIS"/>
+        <result property="class4FinishQty" column="CLASS4_FINISH_QTY"/>
+        <result property="class5PlanQty" column="CLASS5_PLAN_QTY"/>
+        <result property="class5StartTime" column="CLASS5_START_TIME"/>
+        <result property="class5EndTime" column="CLASS5_END_TIME"/>
+        <result property="class5Analysis" column="CLASS5_ANALYSIS"/>
+        <result property="class5FinishQty" column="CLASS5_FINISH_QTY"/>
+        <result property="class6PlanQty" column="CLASS6_PLAN_QTY"/>
+        <result property="class6StartTime" column="CLASS6_START_TIME"/>
+        <result property="class6EndTime" column="CLASS6_END_TIME"/>
+        <result property="class6Analysis" column="CLASS6_ANALYSIS"/>
+        <result property="class6FinishQty" column="CLASS6_FINISH_QTY"/>
+        <result property="class7PlanQty" column="CLASS7_PLAN_QTY"/>
+        <result property="class7StartTime" column="CLASS7_START_TIME"/>
+        <result property="class7EndTime" column="CLASS7_END_TIME"/>
+        <result property="class7Analysis" column="CLASS7_ANALYSIS"/>
+        <result property="class7FinishQty" column="CLASS7_FINISH_QTY"/>
+        <result property="class8PlanQty" column="CLASS8_PLAN_QTY"/>
+        <result property="class8StartTime" column="CLASS8_START_TIME"/>
+        <result property="class8EndTime" column="CLASS8_END_TIME"/>
+        <result property="class8Analysis" column="CLASS8_ANALYSIS"/>
+        <result property="class8FinishQty" column="CLASS8_FINISH_QTY"/>
+        <result property="isDelivery" column="IS_DELIVERY"/>
+        <result property="isRelease" column="IS_RELEASE"/>
+        <result property="publishSuccessCount" column="PUBLISH_SUCCESS_COUNT"/>
+        <result property="newestPublishTime" column="NEWEST_PUBLISH_TIME"/>
+        <result property="dataSource" column="DATA_SOURCE"/>
+        <result property="mouldQty" column="MOULD_QTY"/>
+        <result property="singleMouldShiftQty" column="SINGLE_MOULD_SHIFT_QTY"/>
+        <result property="mouldInfo" column="MOULD_INFO"/>
+        <result property="mouldMethod" column="MOULD_METHOD"/>
+        <result property="constructionStage" column="CONSTRUCTION_STAGE"/>
+        <result property="embryoNo" column="EMBRYO_NO"/>
+        <result property="textNo" column="TEXT_NO"/>
+        <result property="lhNo" column="LH_NO"/>
+        <result property="monthPlanVersion" column="MONTH_PLAN_VERSION"/>
+        <result property="machineOrder" column="MACHINE_ORDER"/>
+        <result property="isTrial" column="IS_TRIAL"/>
+        <result property="realScheduleDate" column="REAL_SCHEDULE_DATE"/>
+        <result property="tdaySpecEndTime" column="TDAY_SPEC_END_TIME"/>
+        <result property="isFirst" column="IS_FIRST"/>
+        <result property="mouldSurplusQty" column="MOULD_SURPLUS_QTY"/>
+        <result property="isEnd" column="IS_END"/>
+        <result property="productionVersion" column="PRODUCTION_VERSION"/>
+        <result property="mouldCode" column="MOULD_CODE"/>
+        <result property="isSplit" column="IS_SPLIT"/>
+        <result property="scheduleOrder" column="SCHEDULE_ORDER"/>
+        <result property="scheduleType" column="SCHEDULE_TYPE"/>
+        <result property="isChangeMould" column="IS_CHANGE_MOULD"/>
+        <result property="totalDailyPlanQty" column="TOTAL_DAILY_PLAN_QTY"/>
+        <result property="isDelete" column="IS_DELETE"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createTime" column="CREATE_TIME"/>
+        <result property="updateBy" column="UPDATE_BY"/>
+        <result property="updateTime" column="UPDATE_TIME"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectLhScheduleResultVo">
+        select ID, FACTORY_CODE, BATCH_NO, ORDER_NO, LH_MACHINE_CODE, LEFT_RIGHT_MOULD, LH_MACHINE_NAME,
+               MATERIAL_CODE, SPEC_CODE, EMBRYO_CODE, STRUCTURE_NAME, MATERIAL_DESC, MAIN_MATERIAL_DESC,
+               EMBRYO_STOCK, SPEC_DESC, LH_TIME, DAILY_PLAN_QTY, SCHEDULE_DATE, SPEC_END_TIME, PRODUCTION_STATUS,
+               CLASS1_PLAN_QTY, CLASS1_START_TIME, CLASS1_END_TIME, CLASS1_ANALYSIS, CLASS1_FINISH_QTY,
+               CLASS2_PLAN_QTY, CLASS2_START_TIME, CLASS2_END_TIME, CLASS2_ANALYSIS, CLASS2_FINISH_QTY,
+               CLASS3_PLAN_QTY, CLASS3_START_TIME, CLASS3_END_TIME, CLASS3_ANALYSIS, CLASS3_FINISH_QTY,
+               CLASS4_PLAN_QTY, CLASS4_START_TIME, CLASS4_END_TIME, CLASS4_ANALYSIS, CLASS4_FINISH_QTY,
+               CLASS5_PLAN_QTY, CLASS5_START_TIME, CLASS5_END_TIME, CLASS5_ANALYSIS, CLASS5_FINISH_QTY,
+               CLASS6_PLAN_QTY, CLASS6_START_TIME, CLASS6_END_TIME, CLASS6_ANALYSIS, CLASS6_FINISH_QTY,
+               CLASS7_PLAN_QTY, CLASS7_START_TIME, CLASS7_END_TIME, CLASS7_ANALYSIS, CLASS7_FINISH_QTY,
+               CLASS8_PLAN_QTY, CLASS8_START_TIME, CLASS8_END_TIME, CLASS8_ANALYSIS, CLASS8_FINISH_QTY,
+               IS_DELIVERY, IS_RELEASE, PUBLISH_SUCCESS_COUNT, NEWEST_PUBLISH_TIME, DATA_SOURCE,
+               MOULD_QTY, SINGLE_MOULD_SHIFT_QTY, MOULD_INFO, MOULD_METHOD, CONSTRUCTION_STAGE,
+               EMBRYO_NO, TEXT_NO, LH_NO, MONTH_PLAN_VERSION, MACHINE_ORDER, IS_TRIAL,
+               REAL_SCHEDULE_DATE, TDAY_SPEC_END_TIME, IS_FIRST, MOULD_SURPLUS_QTY, IS_END,
+               PRODUCTION_VERSION, MOULD_CODE, IS_SPLIT, SCHEDULE_ORDER, SCHEDULE_TYPE, IS_CHANGE_MOULD,
+               TOTAL_DAILY_PLAN_QTY, IS_DELETE, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME, REMARK
+        from T_LH_SCHEDULE_RESULT
+    </sql>
+
+    <select id="selectByScheduleDate" resultMap="LhScheduleResultResult">
+        <include refid="selectLhScheduleResultVo"/>
+        where FACTORY_CODE = #{factoryCode}
+        and SCHEDULE_DATE = #{scheduleDate}
+        and IS_DELETE = 0
+        order by MACHINE_ORDER, LH_MACHINE_CODE
+    </select>
+
+    <select id="selectByBatchNo" parameterType="String" resultMap="LhScheduleResultResult">
+        <include refid="selectLhScheduleResultVo"/>
+        where BATCH_NO = #{batchNo}
+        and IS_DELETE = 0
+        order by MACHINE_ORDER, LH_MACHINE_CODE
+    </select>
+
+    <update id="deleteByBatchNo" parameterType="String">
+        update T_LH_SCHEDULE_RESULT
+        set IS_DELETE = 1, UPDATE_TIME = now()
+        where BATCH_NO = #{batchNo}
+    </update>
+
+    <insert id="insertBatch" parameterType="java.util.List">
+        insert into T_LH_SCHEDULE_RESULT (
+            FACTORY_CODE, BATCH_NO, ORDER_NO, LH_MACHINE_CODE, LEFT_RIGHT_MOULD, LH_MACHINE_NAME,
+            MATERIAL_CODE, SPEC_CODE, EMBRYO_CODE, STRUCTURE_NAME, MATERIAL_DESC, MAIN_MATERIAL_DESC,
+            EMBRYO_STOCK, SPEC_DESC, LH_TIME, DAILY_PLAN_QTY, SCHEDULE_DATE, SPEC_END_TIME, PRODUCTION_STATUS,
+            CLASS1_PLAN_QTY, CLASS1_START_TIME, CLASS1_END_TIME, CLASS1_ANALYSIS, CLASS1_FINISH_QTY,
+            CLASS2_PLAN_QTY, CLASS2_START_TIME, CLASS2_END_TIME, CLASS2_ANALYSIS, CLASS2_FINISH_QTY,
+            CLASS3_PLAN_QTY, CLASS3_START_TIME, CLASS3_END_TIME, CLASS3_ANALYSIS, CLASS3_FINISH_QTY,
+            CLASS4_PLAN_QTY, CLASS4_START_TIME, CLASS4_END_TIME, CLASS4_ANALYSIS, CLASS4_FINISH_QTY,
+            CLASS5_PLAN_QTY, CLASS5_START_TIME, CLASS5_END_TIME, CLASS5_ANALYSIS, CLASS5_FINISH_QTY,
+            CLASS6_PLAN_QTY, CLASS6_START_TIME, CLASS6_END_TIME, CLASS6_ANALYSIS, CLASS6_FINISH_QTY,
+            CLASS7_PLAN_QTY, CLASS7_START_TIME, CLASS7_END_TIME, CLASS7_ANALYSIS, CLASS7_FINISH_QTY,
+            CLASS8_PLAN_QTY, CLASS8_START_TIME, CLASS8_END_TIME, CLASS8_ANALYSIS, CLASS8_FINISH_QTY,
+            IS_DELIVERY, IS_RELEASE, DATA_SOURCE, MOULD_QTY, SINGLE_MOULD_SHIFT_QTY, MOULD_INFO,
+            MOULD_METHOD, CONSTRUCTION_STAGE, EMBRYO_NO, TEXT_NO, LH_NO, MONTH_PLAN_VERSION,
+            MACHINE_ORDER, IS_TRIAL, REAL_SCHEDULE_DATE, TDAY_SPEC_END_TIME, IS_FIRST,
+            MOULD_SURPLUS_QTY, IS_END, PRODUCTION_VERSION, MOULD_CODE, IS_SPLIT, SCHEDULE_ORDER,
+            SCHEDULE_TYPE, IS_CHANGE_MOULD, TOTAL_DAILY_PLAN_QTY, IS_DELETE, CREATE_BY, CREATE_TIME, REMARK
+        ) values
+        <foreach collection="list" item="item" separator=",">
+            (
+                #{item.factoryCode}, #{item.batchNo}, #{item.orderNo}, #{item.lhMachineCode},
+                #{item.leftRightMould}, #{item.lhMachineName}, #{item.materialCode}, #{item.specCode},
+                #{item.embryoCode}, #{item.structureName}, #{item.materialDesc}, #{item.mainMaterialDesc},
+                #{item.embryoStock}, #{item.specDesc}, #{item.lhTime}, #{item.dailyPlanQty},
+                #{item.scheduleDate}, #{item.specEndTime}, #{item.productionStatus},
+                #{item.class1PlanQty}, #{item.class1StartTime}, #{item.class1EndTime}, #{item.class1Analysis}, #{item.class1FinishQty},
+                #{item.class2PlanQty}, #{item.class2StartTime}, #{item.class2EndTime}, #{item.class2Analysis}, #{item.class2FinishQty},
+                #{item.class3PlanQty}, #{item.class3StartTime}, #{item.class3EndTime}, #{item.class3Analysis}, #{item.class3FinishQty},
+                #{item.class4PlanQty}, #{item.class4StartTime}, #{item.class4EndTime}, #{item.class4Analysis}, #{item.class4FinishQty},
+                #{item.class5PlanQty}, #{item.class5StartTime}, #{item.class5EndTime}, #{item.class5Analysis}, #{item.class5FinishQty},
+                #{item.class6PlanQty}, #{item.class6StartTime}, #{item.class6EndTime}, #{item.class6Analysis}, #{item.class6FinishQty},
+                #{item.class7PlanQty}, #{item.class7StartTime}, #{item.class7EndTime}, #{item.class7Analysis}, #{item.class7FinishQty},
+                #{item.class8PlanQty}, #{item.class8StartTime}, #{item.class8EndTime}, #{item.class8Analysis}, #{item.class8FinishQty},
+                #{item.isDelivery}, #{item.isRelease}, #{item.dataSource}, #{item.mouldQty},
+                #{item.singleMouldShiftQty}, #{item.mouldInfo}, #{item.mouldMethod}, #{item.constructionStage},
+                #{item.embryoNo}, #{item.textNo}, #{item.lhNo}, #{item.monthPlanVersion},
+                #{item.machineOrder}, #{item.isTrial}, #{item.realScheduleDate}, #{item.tdaySpecEndTime},
+                #{item.isFirst}, #{item.mouldSurplusQty}, #{item.isEnd}, #{item.productionVersion},
+                #{item.mouldCode}, #{item.isSplit}, #{item.scheduleOrder}, #{item.scheduleType},
+                #{item.isChangeMould}, #{item.totalDailyPlanQty}, 0, #{item.createBy}, now(), #{item.remark}
+            )
+        </foreach>
+    </insert>
+
+</mapper>

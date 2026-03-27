@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zlt.aps.lh.mapper.LhMachineInfoMapper">
+
+    <resultMap id="LhMachineInfoResult" type="com.zlt.aps.lh.api.domain.entity.LhMachineInfo">
+        <id property="id" column="ID"/>
+        <result property="factoryCode" column="FACTORY_CODE"/>
+        <result property="machineCode" column="MACHINE_CODE"/>
+        <result property="machineName" column="MACHINE_NAME"/>
+        <result property="dimension" column="DIMENSION"/>
+        <result property="centripetalMechanism" column="CENTRIPETAL_MECHANISM"/>
+        <result property="dimensionMinimum" column="DIMENSION_MINIMUM"/>
+        <result property="dimensionMaximum" column="DIMENSION_MAXIMUM"/>
+        <result property="classShift" column="CLASS_SHIFT"/>
+        <result property="maxMoldNum" column="MAX_MOLD_NUM"/>
+        <result property="quota" column="QUOTA"/>
+        <result property="openMachineClass" column="OPEN_MACHINE_CLASS"/>
+        <result property="status" column="STATUS"/>
+        <result property="machineType" column="MACHINE_TYPE"/>
+        <result property="moldRelationList" column="MOLD_RELATION_LIST"/>
+        <result property="machineOrder" column="MACHINE_ORDER"/>
+        <result property="remark" column="REMARK"/>
+        <result property="manufacturer" column="MANUFACTURER"/>
+        <result property="dimensionSize" column="DIMENSION_SIZE"/>
+        <result property="hotPlateDiameter" column="HOT_PLATE_DIAMETER"/>
+        <result property="mouldSetCode" column="MOULD_SET_CODE"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createTime" column="CREATE_TIME"/>
+        <result property="updateBy" column="UPDATE_BY"/>
+        <result property="updateTime" column="UPDATE_TIME"/>
+    </resultMap>
+
+    <sql id="selectLhMachineInfoVo">
+        select ID, FACTORY_CODE, MACHINE_CODE, MACHINE_NAME, DIMENSION, CENTRIPETAL_MECHANISM,
+               DIMENSION_MINIMUM, DIMENSION_MAXIMUM, CLASS_SHIFT, MAX_MOLD_NUM, QUOTA,
+               OPEN_MACHINE_CLASS, STATUS, MACHINE_TYPE, MOLD_RELATION_LIST, MACHINE_ORDER,
+               REMARK, MANUFACTURER, DIMENSION_SIZE, HOT_PLATE_DIAMETER, MOULD_SET_CODE,
+               CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME
+        from T_LH_MACHINE_INFO
+    </sql>
+
+    <select id="selectAvailableMachines" resultMap="LhMachineInfoResult">
+        <include refid="selectLhMachineInfoVo"/>
+        where FACTORY_CODE = #{factoryCode}
+        and STATUS = '1'
+        and IS_DELETE = 0
+        order by MACHINE_ORDER, MACHINE_CODE
+    </select>
+
+    <select id="selectByMachineCode" parameterType="String" resultMap="LhMachineInfoResult">
+        <include refid="selectLhMachineInfoVo"/>
+        where MACHINE_CODE = #{machineCode}
+        and IS_DELETE = 0
+        limit 1
+    </select>
+
+</mapper>

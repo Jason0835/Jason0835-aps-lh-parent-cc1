@@ -1,0 +1,91 @@
+package com.zlt.aps.lh.decorator;
+
+import com.zlt.aps.lh.api.dto.ScheduleContext;
+import com.zlt.aps.lh.api.enums.StepResultEnum;
+import com.zlt.aps.lh.engine.core.AbstractScheduleEngine;
+import lombok.extern.slf4j.Slf4j;
+
+/**
+ * 排程步骤日志装饰器
+ * 装饰器模式 - 为每个步骤添加详细的执行日志
+ *
+ * @author aps-lh
+ * @date 2026-03-27
+ */
+@Slf4j
+public class ScheduleStepLogDecorator extends AbstractScheduleEngine {
+
+    private final AbstractScheduleEngine decoratedEngine;
+
+    public ScheduleStepLogDecorator(AbstractScheduleEngine engine) {
+        this.decoratedEngine = engine;
+    }
+
+    @Override
+    public StepResultEnum step41_PreValidation(ScheduleContext context) {
+        return executeWithLog("S4.1-前置校验与数据清理", () -> decoratedEngine.step41_PreValidation(context), context);
+    }
+
+    @Override
+    public StepResultEnum step42_DataInitialization(ScheduleContext context) {
+        return executeWithLog("S4.2-基础数据初始化", () -> decoratedEngine.step42_DataInitialization(context), context);
+    }
+
+    @Override
+    public StepResultEnum step43_SkuCollection(ScheduleContext context) {
+        return executeWithLog("S4.3-排程调整与SKU归集", () -> decoratedEngine.step43_SkuCollection(context), context);
+    }
+
+    @Override
+    public StepResultEnum step44_ContinuousSchedule(ScheduleContext context) {
+        return executeWithLog("S4.4-续作规格排产", () -> decoratedEngine.step44_ContinuousSchedule(context), context);
+    }
+
+    @Override
+    public StepResultEnum step45_NewSchedule(ScheduleContext context) {
+        return executeWithLog("S4.5-新增规格排产", () -> decoratedEngine.step45_NewSchedule(context), context);
+    }
+
+    @Override
+    public StepResultEnum step46_ResultValidationAndSave(ScheduleContext context) {
+        return executeWithLog("S4.6-结果校验与发布保存", () -> decoratedEngine.step46_ResultValidationAndSave(context), context);
+    }
+
+    @Override
+    public StepResultEnum execute(ScheduleContext context) {
+        return decoratedEngine.execute(context);
+    }
+
+    /**
+     * 带日志的执行方法
+     */
+    private StepResultEnum executeWithLog(String stepName, java.util.function.Supplier<StepResultEnum> stepExecutor, ScheduleContext context) {
+        String indent = "  ";
+        long startTime = System.currentTimeMillis();
+
+        log.info("{}┌────────────────────────────────────────", indent);
+        log.info("{}│ 步骤: {}", indent, stepName);
+        log.info("{}│ 批次: {}", indent, context.getBatchNo());
+        log.info("{}│ 开始: {}", indent, new java.util.Date());
+
+        try {
+            StepResultEnum result = stepExecutor.get();
+            long duration = System.currentTimeMillis() - startTime;
+
+            log.info("{}│ 结果: {}", indent, result.getDesc());
+            log.info("{}│ 耗时: {} ms", indent, duration);
+            log.info("{}└────────────────────────────────────────", indent);
+
+            return result;
+
+        } catch (Exception e) {
+            long duration = System.currentTimeMillis() - startTime;
+
+            log.error("{}│ 异常: {}", indent, e.getMessage());
+            log.error("{}│ 耗时: {} ms", indent, duration);
+            log.error("{}└────────────────────────────────────────", indent);
+
+            throw e;
+        }
+    }
+}
